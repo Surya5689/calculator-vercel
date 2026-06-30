@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern responsive calculator with keyboard support and calculation history.">
+  <title>Modern Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell" aria-label="Calculator application">
+    <section class="calculator" aria-label="Calculator">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Calculator</p>
+          <h1>Modern Calc</h1>
+        </div>
+        <button class="icon-button" type="button" id="historyToggle" aria-label="Toggle history" title="History">
+          <span aria-hidden="true">↺</span>
+        </button>
+      </header>
+
+      <section class="display" aria-live="polite">
+        <div class="expression" id="expression">0</div>
+        <output class="result" id="result">0</output>
+      </section>
+
+      <section class="keys" aria-label="Calculator keys">
+        <button type="button" class="key utility" data-action="clear">C</button>
+        <button type="button" class="key utility" data-action="backspace">⌫</button>
+        <button type="button" class="key utility" data-action="percent">%</button>
+        <button type="button" class="key operator" data-value="/">÷</button>
+
+        <button type="button" class="key" data-value="7">7</button>
+        <button type="button" class="key" data-value="8">8</button>
+        <button type="button" class="key" data-value="9">9</button>
+        <button type="button" class="key operator" data-value="*">×</button>
+
+        <button type="button" class="key" data-value="4">4</button>
+        <button type="button" class="key" data-value="5">5</button>
+        <button type="button" class="key" data-value="6">6</button>
+        <button type="button" class="key operator" data-value="-">−</button>
+
+        <button type="button" class="key" data-value="1">1</button>
+        <button type="button" class="key" data-value="2">2</button>
+        <button type="button" class="key" data-value="3">3</button>
+        <button type="button" class="key operator" data-value="+">+</button>
+
+        <button type="button" class="key utility" data-action="toggle-sign">±</button>
+        <button type="button" class="key" data-value="0">0</button>
+        <button type="button" class="key" data-value=".">.</button>
+        <button type="button" class="key equals" data-action="calculate">=</button>
+      </section>
+    </section>
+
+    <aside class="history-panel" id="historyPanel" aria-label="Calculation history">
+      <div class="history-heading">
+        <h2>History</h2>
+        <button type="button" class="text-button" id="clearHistory">Clear</button>
+      </div>
+      <ol class="history-list" id="historyList">
+        <li class="empty">No calculations yet</li>
+      </ol>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
